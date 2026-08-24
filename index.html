@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Memória e Consciência: A História contra o Racismo. Projeto de pesquisa que desconstrui narrativas apagadas e resgata a memória das lutas de resistência contra o racismo.">
+    <meta name="keywords" content="racismo, história, resistência, educação, consciência social, direitos civis">
+    <meta name="author" content="Nicolás Machado">
+    <meta property="og:title" content="Memória e Consciência: A História contra o Racismo">
+    <meta property="og:description" content="Projeto de Pesquisa e Mostra Científica de História">
+    <meta property="og:type" content="website">
+    <title>Memória e Consciência: A História contra o Racismo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            card: '#1a1a1a',
+                            yellow: '#facc15',
+                            yellowHover: '#eab308',
+                            lightYellow: '#fef08a',
+                            white: '#ffffff',
+                            grayText: '#a1a1aa'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bw-to-color {
+            filter: grayscale(100%);
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+        .bw-to-color:hover {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-brand-white font-sans antialiased selection:bg-brand-yellow selection:text-brand-black border-t-4 border-brand-yellow">
+
+    <!-- Navegação / Cabeçalho Fixo -->
+    <header class="fixed top-0 left-0 w-full bg-brand-black/90 backdrop-blur-md z-50 border-b border-brand-yellow/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="w-8 h-8 rounded-full bg-brand-yellow flex items-center justify-center text-brand-black font-extrabold text-lg">M</span>
+                <span class="font-serif font-bold text-lg sm:text-xl tracking-wider text-brand-white">MEMÓRIA <span class="text-brand-yellow">&amp;</span> CONSCIÊNCIA</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide uppercase">
+                <a href="#inicio" class="hover:text-brand-yellow transition-colors duration-200">Início</a>
+                <a href="#linha-tempo" class="hover:text-brand-yellow transition-colors duration-200">Linha do Tempo</a>
+                <a href="#conceitos" class="hover:text-brand-yellow transition-colors duration-200">Conceitos &amp; Dados</a>
+                <a href="#galeria" class="hover:text-brand-yellow transition-colors duration-200">Resistência</a>
+                <a href="#metodologia" class="hover:text-brand-yellow transition-colors duration-200">Pesquisa</a>
+            </nav>
+
+            <a href="#metodologia" class="hidden lg:inline-flex items-center justify-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-black bg-brand-yellow hover:bg-brand-yellowHover transition-all rounded-sm">
+                Mostra Científica
+            </a>
+
+            <button id="mobile-menu-btn" class="md:hidden text-brand-white hover:text-brand-yellow focus:outline-none" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-b border-brand-yellow/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="block text-brand-white hover:text-brand-yellow py-2 font-medium border-b border-gray-800">Início</a>
+            <a href="#linha-tempo" class="block text-brand-white hover:text-brand-yellow py-2 font-medium border-b border-gray-800">Linha do Tempo</a>
+            <a href="#conceitos" class="block text-brand-white hover:text-brand-yellow py-2 font-medium border-b border-gray-800">Conceitos &amp; Dados</a>
+            <a href="#galeria" class="block text-brand-white hover:text-brand-yellow py-2 font-medium border-b border-gray-800">Resistência</a>
+            <a href="#metodologia" class="block text-brand-white hover:text-brand-yellow py-2 font-medium">Pesquisa</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-card via-brand-black to-brand-black">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-80 h-80 bg-brand-yellow/5 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-8 text-left">
+                    <div class="inline-flex items-center space-x-2 bg-brand-yellow/10 border border-brand-yellow/30 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+                        <span class="text-brand-yellow text-xs font-semibold uppercase tracking-widest">Projeto de Pesquisa &bull; Mostra Científica de História</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold text-brand-white leading-tight">
+                        A História contra o <span class="text-brand-yellow underline decoration-brand-yellow/40 underline-offset-8">Racismo</span>.
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-brand-grayText max-w-2xl font-light leading-relaxed">
+                        Desconstruindo narrativas apagadas, resgatando a memória das lutas de resistência e apresentando a ciência histórica como instrumento fundamental de transformação social e combate ao preconceito racial.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#linha-tempo" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold uppercase tracking-wider text-brand-black bg-brand-yellow hover:bg-brand-yellowHover transition-all transform hover:-translate-y-0.5 shadow-lg shadow-brand-yellow/20">
+                            Iniciar Jornada Histórica
+                            <i class="fa-solid fa-arrow-down ml-3"></i>
+                        </a>
+                        <a href="#metodologia" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold uppercase tracking-wider text-brand-white border-2 border-brand-white/20 hover:border-brand-yellow hover:text-brand-yellow transition-all">
+                            Ver Projeto Escolar
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-2 border-2 border-brand-yellow/50 translate-x-3 translate-y-3 pointer-events-none"></div>
+                        <div class="relative bg-brand-card overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80" alt="Fotografia em Preto e Branco de Passeio Histórico de Direitos Civis" class="w-full h-[450px] object-cover bw-to-color">
+                            <div class="p-4 bg-brand-dark border-t border-brand-yellow/20">
+                                <p class="text-xs text-brand-yellow font-semibold tracking-wider uppercase">Acervo Histórico</p>
+                                <p class="text-sm text-brand-grayText italic">"A memória é o instrumento vivo para que o passado não se repita no presente."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. LINHA DO TEMPO INTERATIVA -->
+    <section id="linha-tempo" class="py-24 bg-brand-dark border-t border-b border-brand-yellow/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-2">A Raiz Histórica</h2>
+                <h3 class="font-serif text-3xl sm:text-5xl font-bold text-brand-white">Marcos Temporais de Luta e Resistência</h3>
+                <div class="w-24 h-1 bg-brand-yellow mx-auto mt-6"></div>
+            </div>
+
+            <div class="relative border-l-2 border-brand-yellow/30 md:border-l-0 md:before:absolute md:before:top-0 md:before:bottom-0 md:before:left-1/2 md:before:-ml-[1px] md:before:w-[2px] md:before:bg-brand-yellow/30 space-y-12">
+                
+                <div class="relative flex flex-col md:flex-row items-center group">
+                    <div class="flex items-center justify-end w-full md:w-1/2 md:pr-12 pl-8 md:pl-0">
+                        <div class="bg-brand-card p-6 border-l-4 border-brand-yellow shadow-xl hover:border-brand-white transition-all w-full">
+                            <span class="inline-block px-3 py-1 bg-brand-yellow text-brand-black font-extrabold text-xs uppercase mb-3">Séc. XVI - XIX</span>
+                            <h4 class="font-serif text-xl font-bold text-brand-white mb-2">Escravidão e Resistência Quilombola</h4>
+                            <p class="text-brand-grayText text-sm leading-relaxed">
+                                Mais de 4 milhões de africanos foram sequestrados e trazidos ao Brasil. A violência do sistema colonial encontrou resistência imediata na formação de Quilombos, como o Quilombo dos Palmares, e revoltas urbanas como a Revolta dos Malês.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-brand-black border-4 border-brand-yellow group-hover:scale-125 transition-transform"></div>
+                    <div class="w-full md:w-1/2 md:pl-12 hidden md:block"></div>
+                </div>
+
+                <div class="relative flex flex-col md:flex-row items-center group">
+                    <div class="w-full md:w-1/2 md:pr-12 hidden md:block"></div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-brand-black border-4 border-brand-yellow group-hover:scale-125 transition-transform"></div>
+                    <div class="flex items-center justify-start w-full md:w-1/2 md:pl-12 pl-8">
+                        <div class="bg-brand-card p-6 border-l-4 border-brand-yellow shadow-xl hover:border-brand-white transition-all w-full">
+                            <span class="inline-block px-3 py-1 bg-brand-yellow text-brand-black font-extrabold text-xs uppercase mb-3">1888</span>
+                            <h4 class="font-serif text-xl font-bold text-brand-white mb-2">A Abolição Inacabada no Brasil</h4>
+                            <p class="text-brand-grayText text-sm leading-relaxed">
+                                A Lei Áurea assinou a abolição formal sem prever qualquer política de integração social, acesso à terra, moradia ou educação para os libertos. Criou-se uma liberdade jurídica desprovida de cidadania real e reparação histórica.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex flex-col md:flex-row items-center group">
+                    <div class="flex items-center justify-end w-full md:w-1/2 md:pr-12 pl-8 md:pl-0">
+                        <div class="bg-brand-card p-6 border-l-4 border-brand-yellow shadow-xl hover:border-brand-white transition-all w-full">
+                            <span class="inline-block px-3 py-1 bg-brand-yellow text-brand-black font-extrabold text-xs uppercase mb-3">Década de 1960</span>
+                            <h4 class="font-serif text-xl font-bold text-brand-white mb-2">Movimento de Direitos Civis e Lutas Globais</h4>
+                            <p class="text-brand-grayText text-sm leading-relaxed">
+                                O fortalecimento das lutas contra a segregação racial nos EUA (Jim Crow) e contra o Apartheid na África do Sul ecoou globalmente. Emergência de grandes lideranças e afirmação do conceito de Direitos Humanos fundamentais.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-brand-black border-4 border-brand-yellow group-hover:scale-125 transition-transform"></div>
+                    <div class="w-full md:w-1/2 md:pl-12 hidden md:block"></div>
+                </div>
+
+                <div class="relative flex flex-col md:flex-row items-center group">
+                    <div class="w-full md:w-1/2 md:pr-12 hidden md:block"></div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-brand-black border-4 border-brand-yellow group-hover:scale-125 transition-transform"></div>
+                    <div class="flex items-center justify-start w-full md:w-1/2 md:pl-12 pl-8">
+                        <div class="bg-brand-card p-6 border-l-4 border-brand-yellow shadow-xl hover:border-brand-white transition-all w-full">
+                            <span class="inline-block px-3 py-1 bg-brand-yellow text-brand-black font-extrabold text-xs uppercase mb-3">Século XXI</span>
+                            <h4 class="font-serif text-xl font-bold text-brand-white mb-2">Ações Afirmativas e Lutas Contemporâneas</h4>
+                            <p class="text-brand-grayText text-sm leading-relaxed">
+                                A implementação das Cotas Raciais nas universidades brasileiras (Lei 12.711/2012) e a consolidação de movimentos como o "Vidas Negras Importam", cobrando representatividade institucional e justiça social.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PAINEL DE CONCEITOS E DADOS -->
+    <section id="conceitos" class="py-24 bg-brand-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-2">Compreensão Crítica</h2>
+                <h3 class="font-serif text-3xl sm:text-5xl font-bold text-brand-white">O Racismo Estrutural em Perspectiva</h3>
+                <p class="mt-4 text-brand-grayText">Análise teórico-conceitual e evidências empíricas da desigualdade histórica.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <div class="md:col-span-2 bg-brand-card p-8 border border-brand-yellow/20 hover:border-brand-yellow transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <i class="fa-solid fa-sitemap text-2xl text-brand-yellow"></i>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow">Conceito Chave</span>
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold text-brand-white mb-4">Racismo Estrutural e Institucional</h4>
+                        <p class="text-brand-grayText text-base leading-relaxed mb-4">
+                            O racismo não se reduz a atos individuais de discriminação. Ele é um processo histórico e político que constitui as relações políticas, econômicas e jurídicas da sociedade.
+                        </p>
+                        <p class="text-brand-grayText text-base leading-relaxed">
+                            As instituições operam reproduzindo desvantagens sistêmicas para grupos racializados negativamente, naturalizando privilégios e desigualdades de acesso a poder e renda.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-brand-yellow/10 flex justify-between items-center text-xs text-brand-grayText">
+                        <span>Referência: Silvio Almeida</span>
+                        <i class="fa-solid fa-quote-right text-brand-yellow text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card p-8 border border-brand-yellow/20 hover:border-brand-yellow transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <i class="fa-solid fa-masks-theater text-2xl text-brand-yellow"></i>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow">Mito Histórico</span>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-brand-white mb-4">O Mito da Democracia Racial</h4>
+                        <p class="text-brand-grayText text-sm leading-relaxed">
+                            Ideologia difundida no século XX que mascarava o preconceito ao afirmar que o Brasil viveu uma harmoniosa integração racial, invisibilizando o racismo velado e a exclusão social.
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-yellow uppercase tracking-wider mt-6">Desconstrução Crítica →</span>
+                </div>
+
+                <div class="bg-brand-yellow text-brand-black p-8 font-bold flex flex-col justify-between hover:bg-brand-yellowHover transition-all">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest">Estatística Alarmante</span>
+                        <p class="text-4xl font-extrabold mt-4">68%</p>
+                    </div>
+                    <p class="text-sm mt-4">Dos homicídios no Brasil (2022) foram de pessoas negras, segundo Atlas da Violência.</p>
+                </div>
+
+                <div class="bg-brand-card p-8 border border-brand-yellow/20 hover:border-brand-yellow transition-all">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <i class="fa-solid fa-chart-line text-2xl text-brand-yellow"></i>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow">Desigualdade</span>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-brand-white mb-3">Brecha Salarial</h4>
+                    <p class="text-brand-grayText text-sm">Pessoas negras ganham em média 30% menos que pessoas brancas no mercado de trabalho brasileiro.</p>
+                </div>
+
+                <div class="lg:col-span-2 bg-brand-card p-8 border border-brand-yellow/20 hover:border-brand-yellow transition-all">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <i class="fa-solid fa-book text-2xl text-brand-yellow"></i>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow">Educação</span>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-brand-white mb-3">Acesso ao Ensino Superior</h4>
+                    <p class="text-brand-grayText text-sm">Apenas 22% da população negra entre 18-24 anos frequenta universidade, comparado a 35% da população branca.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer class="bg-brand-dark border-t border-brand-yellow/10 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-brand-white mb-4">Memória &amp; Consciência</h4>
+                    <p class="text-brand-grayText text-sm">Um projeto de educação histórica crítica para transformação social.</p>
+                </div>
+                <div>
+                    <h5 class="text-brand-yellow font-bold text-sm uppercase mb-4">Navegação</h5>
+                    <ul class="space-y-2 text-brand-grayText text-sm">
+                        <li><a href="#inicio" class="hover:text-brand-yellow transition">Início</a></li>
+                        <li><a href="#linha-tempo" class="hover:text-brand-yellow transition">Linha do Tempo</a></li>
+                        <li><a href="#conceitos" class="hover:text-brand-yellow transition">Conceitos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-brand-yellow font-bold text-sm uppercase mb-4">Recursos</h5>
+                    <ul class="space-y-2 text-brand-grayText text-sm">
+                        <li><a href="#" class="hover:text-brand-yellow transition">Documentação</a></li>
+                        <li><a href="#" class="hover:text-brand-yellow transition">Referências</a></li>
+                        <li><a href="#" class="hover:text-brand-yellow transition">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-brand-yellow font-bold text-sm uppercase mb-4">Redes Sociais</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-card flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-brand-black transition">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-card flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-brand-black transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-brand-yellow/10 pt-8 text-center text-brand-grayText text-sm">
+                <p>&copy; 2024 Memória e Consciência. Todos os direitos reservados.</p>
+                <p class="mt-2">Um projeto educativo de história crítica e responsabilidade social.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
